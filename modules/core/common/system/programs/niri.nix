@@ -85,12 +85,6 @@
         };
         insert-hint.color = "#cba6f780";
         gaps = 12;
-        # struts = {
-        #   left = -1;
-        #   right = -1;
-        #   top = -1;
-        #   bottom = -1;
-        # };
       };
 
       screenshot-path = null;
