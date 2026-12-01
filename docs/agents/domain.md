@@ -32,8 +32,8 @@ overwrite it. The zsh aliases `sync` and `update` call this workflow.
   `modules.device.hasSound` is true.
 - GPU: NVIDIA proprietary driver with modesetting/fine-grained power management and
   optional PRIME offload; Intel i915 GuC and VA-API packages when Intel GPU is on.
-- Laptop: zram swap and undervolt/thermald/power-profiles-daemon via the `laptop`
-  profile.
+- Laptop: zram swap and undervolt/thermald/power-profiles-daemon/frequency and GPU
+  clock caps via the `laptop` profile.
 - ISO: the host sets `hasWifi` and `hasEthernet`, which enables iwd and dhcpcd
   (with `wlan*` denied in dhcpcd). `hosts/iso/live.nix` wraps Calamares with a
   Wayland/pkexec launcher, forces xanmod, forces NetworkManager off (the

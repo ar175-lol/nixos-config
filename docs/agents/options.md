@@ -10,8 +10,10 @@ their own options; they read `config.modules.*`.
   `cpu.type` (`"intel"`/`"amd"`/null), `gpu.intel.enable`, `gpu.nvidia.enable`,
   `gpu.nvidia.prime.*`.
 - `modules.system`: `loader.enable`, `doas.enable`, `fonts.enable`, `zram.enable`.
-- `modules.system.services`: `power-profiles-daemon.enable`, `thermald.enable`,
-  `undervolt.enable` (with `p1` and `p2` settings).
+- `modules.system.services`: `power-profiles-daemon` (with `enable` and
+  `profile`), `thermald.enable`, `cpu-frequency.enable` (with `maxPerfPct`),
+  `gpu-clocks.enable` (with `maxClockMHz`), `undervolt.enable` (with `p1` and
+  `p2` settings).
 - `modules.profiles`: `graphical.enable`, `workstation.enable`, `laptop.enable`, `gaming.enable`.
 - `modules.system.programs`: `plasma`, `niri`, `greeter`, `noctalia`, `tmux`,
   `neovim`, `opencode`, `librewolf`, `localsend`, `kdenlive`,
@@ -30,7 +32,8 @@ Flatpak remains a direct `modules.system.programs.flatpak` toggle in a host's
 - `graphical`: fish and zsh shells, niri, greeter, noctalia, tmux, and xdg portals.
 - `workstation`: neovim, opencode, localsend, libreoffice, kdenlive, printing,
   virtualisation, adb, and doas.
-- `laptop`: power-profiles-daemon, thermald, undervolt, and zram.
+- `laptop`: power-profiles-daemon (power-saver), thermald, cpu-frequency,
+  gpu-clocks, undervolt, and zram.
 - `gaming`: defaults `steam`, `prismlauncher`, `bottles`, and `qbittorrent`
   under `modules.system.programs.*` on when the profile is enabled.
 
@@ -57,14 +60,15 @@ Always imported from `core/common/system`:
 - `os/networking/dns.nix` — dnscrypt-proxy on `127.0.0.1`; resolved/resolvconf
   off.
 - `os/networking/firewall.nix` — nftables and the firewall.
-- `services/` — power-profiles-daemon, thermald, undervolt.
+- `services/` — power-profiles-daemon, thermald, cpu-frequency, gpu-clocks, undervolt.
 - `programs/` — individual desktop programs and compositors.
 
 Profiles:
 
 - `graphical/` — desktop environment basics and portals.
 - `workstation/` — everyday desktop programs, doas, virt, adb, printing.
-- `laptop/` — power-profiles-daemon, thermald, undervolt, and zram defaults.
+- `laptop/` — power-profiles-daemon (power-saver), thermald, cpu-frequency,
+  gpu-clocks, undervolt, and zram defaults.
 - `gaming/` — gaming software via programs.* defaults.
 
 Hardware (all gated by the matching `modules.*` option):
@@ -82,5 +86,5 @@ System programs (`core/common/system/programs/`):
 
 Services (`core/common/system/services/`):
 
-- `power-profiles-daemon.nix`, `thermald.nix`, `undervolt.nix` — gated by
-  `modules.system.services.*`.
+- `power-profiles-daemon.nix`, `thermald.nix`, `cpu-frequency.nix`,
+  `gpu-clocks.nix`, `undervolt.nix` — gated by `modules.system.services.*`.
