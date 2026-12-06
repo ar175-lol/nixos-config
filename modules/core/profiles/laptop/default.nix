@@ -7,18 +7,24 @@
   cfg = config.modules.profiles.laptop;
 in {
   config = lib.mkIf cfg.enable {
-    modules.system = {
-      services = {
-        power-profiles-daemon = {
-          enable = mkDefault true;
-          profile = mkDefault "power-saver";
+    modules = {
+      device = {
+        cpu.intel = {
+          maxPerfPct = mkDefault 80;
+          undervolt.enable = mkDefault true;
         };
-        thermald.enable = mkDefault true;
-        cpu-frequency.enable = mkDefault true;
-        gpu-clocks.enable = mkDefault true;
-        undervolt.enable = mkDefault true;
+        gpu.nvidia.maxClockMHz = mkDefault 1400;
       };
-      zram.enable = mkDefault true;
+
+      system = {
+        services = {
+          power-profiles-daemon = {
+            enable = mkDefault true;
+            profile = mkDefault "power-saver";
+          };
+        };
+        zram.enable = mkDefault true;
+      };
     };
   };
 }

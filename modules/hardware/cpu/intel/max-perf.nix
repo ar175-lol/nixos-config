@@ -5,7 +5,7 @@
   ...
 }: let
   inherit (lib) mkIf;
-  cfg = config.modules.system.services.cpu-frequency;
+  cfg = config.modules.device.cpu.intel;
 
   cap = pkgs.writeShellScript "cpu-frequency-cap" ''
     target=/sys/devices/system/cpu/intel_pstate/max_perf_pct
@@ -19,7 +19,7 @@
     printf '%s\n' ${toString cfg.maxPerfPct} > "$target"
   '';
 in {
-  config = mkIf (cfg.enable && cfg.maxPerfPct != null) {
+  config = mkIf (cfg.maxPerfPct != null) {
     systemd.services.cpu-frequency = {
       description = "Cap CPU frequency (intel_pstate max_perf_pct)";
 

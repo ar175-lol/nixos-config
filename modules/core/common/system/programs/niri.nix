@@ -134,6 +134,7 @@
           "Mod+Space".toggle-window-floating = _: {};
           "Mod+Q".close-window = _: {};
           "Mod+F".maximize-column = _: {};
+          "Mod+Shift+F".fullscreen-window = _: {};
           "Mod+Grave".toggle-overview = _: {};
           "Mod+Comma".consume-window-into-column = _: {};
           "Mod+Period".expel-window-from-column = _: {};

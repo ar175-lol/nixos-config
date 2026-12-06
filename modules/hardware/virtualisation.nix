@@ -20,6 +20,10 @@ in {
 
     programs.virt-manager.enable = true;
 
+    # libvirtd.socket is enabled, so the daemon starts on the first virsh /
+    # virt-manager connection and exits when idle instead of running forever.
+    systemd.services.libvirtd.wantedBy = lib.mkForce [];
+
     networking.firewall.trustedInterfaces = ["virbr0"];
   };
 }

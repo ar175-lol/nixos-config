@@ -173,6 +173,36 @@ in {
 
   keymaps = [
     {
+      key = "d";
+      mode = ["n" "x"];
+      action = ''"_d'';
+      desc = "Delete without yanking";
+    }
+    {
+      key = "D";
+      mode = ["n" "x"];
+      action = ''"_D'';
+      desc = "Delete to end of line without yanking";
+    }
+    {
+      key = "c";
+      mode = ["n" "x"];
+      action = ''"_c'';
+      desc = "Change without yanking";
+    }
+    {
+      key = "C";
+      mode = ["n" "x"];
+      action = ''"_C'';
+      desc = "Change to end of line without yanking";
+    }
+    {
+      key = "x";
+      mode = ["n" "x"];
+      action = ''"_x'';
+      desc = "Cut char without yanking";
+    }
+    {
       key = "<ESC>";
       mode = "n";
       lua = false;

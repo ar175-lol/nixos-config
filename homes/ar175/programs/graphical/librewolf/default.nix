@@ -158,7 +158,7 @@ in {
               ];
 
               netWhitelist = [
-                "/aternos\\.(?:org|me)/" # Annoying "You are using an adblocker!"...
+                "/aternos\\.(?:org|me)/"
               ];
             };
           };

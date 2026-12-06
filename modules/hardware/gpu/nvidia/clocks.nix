@@ -5,8 +5,7 @@
   ...
 }: let
   inherit (lib) getBin mkIf;
-  cfg = config.modules.system.services.gpu-clocks;
-  nvidia = config.modules.device.gpu.nvidia;
+  cfg = config.modules.device.gpu.nvidia;
   # nvidia-smi lives in the package's `bin` output, not in `out`.
   smi = "${getBin config.hardware.nvidia.package}/bin/nvidia-smi";
 
@@ -31,7 +30,7 @@
     exit 1
   '';
 in {
-  config = mkIf (cfg.enable && nvidia.enable && cfg.maxClockMHz != null) {
+  config = mkIf (cfg.enable && cfg.maxClockMHz != null) {
     systemd.services.gpu-clocks = {
       description = "Cap NVIDIA GPU clocks (nvidia-smi -lgc)";
 

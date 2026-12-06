@@ -11,9 +11,16 @@
         wantedBy = lib.mkForce [];
       };
       kunifiedpush-distributor.enable = false;
+      cups-browsed = {
+        enable = false;
+        wantedBy = lib.mkForce [];
+        unitConfig.masked = "yes";
+      };
+      fwupd-refresh.wantedBy = lib.mkForce [];
     };
 
     timers."systemd-tmpfiles-clean".enable = false;
+    timers."fwupd-refresh".wantedBy = lib.mkForce [];
 
     sockets = {
       "systemd-creds" = {enable = false;};

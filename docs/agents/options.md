@@ -7,13 +7,12 @@ option is separate, in `modules/tree/default.nix`.) Implementations never declar
 their own options; they read `config.modules.*`.
 
 - `modules.device`: `hasSound`, `hasBluetooth`, `hasWifi`, `hasEthernet`,
-  `cpu.type` (`"intel"`/`"amd"`/null), `gpu.intel.enable`, `gpu.nvidia.enable`,
-  `gpu.nvidia.prime.*`.
+  `cpu.type` (`"intel"`/`"amd"`/null), `cpu.intel.maxPerfPct`,
+  `cpu.intel.undervolt.*` (with `enable`, `p1`, `p2`), `gpu.intel.enable`,
+  `gpu.nvidia.enable`, `gpu.nvidia.maxClockMHz`, `gpu.nvidia.prime.*`.
 - `modules.system`: `loader.enable`, `doas.enable`, `fonts.enable`, `zram.enable`.
 - `modules.system.services`: `power-profiles-daemon` (with `enable` and
-  `profile`), `thermald.enable`, `cpu-frequency.enable` (with `maxPerfPct`),
-  `gpu-clocks.enable` (with `maxClockMHz`), `undervolt.enable` (with `p1` and
-  `p2` settings).
+  `profile`), `thermald.enable`.
 - `modules.profiles`: `graphical.enable`, `workstation.enable`, `laptop.enable`, `gaming.enable`.
 - `modules.system.programs`: `plasma`, `niri`, `greeter`, `noctalia`, `tmux`,
   `neovim`, `opencode`, `librewolf`, `localsend`, `kdenlive`,
@@ -32,8 +31,9 @@ Flatpak remains a direct `modules.system.programs.flatpak` toggle in a host's
 - `graphical`: fish and zsh shells, niri, greeter, noctalia, tmux, and xdg portals.
 - `workstation`: neovim, opencode, localsend, libreoffice, kdenlive, printing,
   virtualisation, adb, and doas.
-- `laptop`: power-profiles-daemon (power-saver), thermald, cpu-frequency,
-  gpu-clocks, undervolt, and zram.
+- `laptop`: power-profiles-daemon (power-saver), zram, plus
+  `cpu.intel.maxPerfPct = 80`, `cpu.intel.undervolt.enable = true`, and
+  `gpu.nvidia.maxClockMHz = 1400` device defaults.
 - `gaming`: defaults `steam`, `prismlauncher`, `bottles`, and `qbittorrent`
   under `modules.system.programs.*` on when the profile is enabled.
 
@@ -60,21 +60,28 @@ Always imported from `core/common/system`:
 - `os/networking/dns.nix` — dnscrypt-proxy on `127.0.0.1`; resolved/resolvconf
   off.
 - `os/networking/firewall.nix` — nftables and the firewall.
-- `services/` — power-profiles-daemon, thermald, cpu-frequency, gpu-clocks, undervolt.
+- `services/` — power-profiles-daemon and thermald only; the power/clock caps
+  live under `hardware/` next to the device they belong to.
 - `programs/` — individual desktop programs and compositors.
 
 Profiles:
 
 - `graphical/` — desktop environment basics and portals.
 - `workstation/` — everyday desktop programs, doas, virt, adb, printing.
-- `laptop/` — power-profiles-daemon (power-saver), thermald, cpu-frequency,
-  gpu-clocks, undervolt, and zram defaults.
+- `laptop/` — power-profiles-daemon (power-saver), zram,
+  `cpu.intel.maxPerfPct`, `cpu.intel.undervolt.enable`, and
+  `gpu.nvidia.maxClockMHz` defaults.
 - `gaming/` — gaming software via programs.* defaults.
 
-Hardware (all gated by the matching `modules.*` option):
+Hardware (`modules/hardware/`, all gated by the matching `modules.device.*` option):
 
-- `adb.nix`, `audio.nix`, `bluetooth.nix`, `virtualisation.nix`, `zram.nix`,
-  `cpu/{amd,intel}.nix`, `gpu/{intel,nvidia}.nix`.
+- `adb.nix`, `audio.nix`, `bluetooth.nix`, `virtualisation.nix`, `zram.nix`.
+- `cpu/intel/` — `default.nix` (microcode), `max-perf.nix`
+  (`cpu.intel.maxPerfPct`), `undervolt.nix` (`cpu.intel.undervolt`).
+- `cpu/amd/default.nix` — microcode.
+- `gpu/intel/default.nix` — i915/VA-API stack.
+- `gpu/nvidia/` — `default.nix` (driver, modeset, PRIME) and `clocks.nix`
+  (`gpu.nvidia.maxClockMHz`).
 
 System programs (`core/common/system/programs/`):
 
@@ -86,5 +93,5 @@ System programs (`core/common/system/programs/`):
 
 Services (`core/common/system/services/`):
 
-- `power-profiles-daemon.nix`, `thermald.nix`, `cpu-frequency.nix`,
-  `gpu-clocks.nix`, `undervolt.nix` — gated by `modules.system.services.*`.
+- `power-profiles-daemon.nix`, `thermald.nix` — gated by
+  `modules.system.services.*`.

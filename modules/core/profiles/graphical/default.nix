@@ -12,6 +12,9 @@ in {
       zsh.enable = true;
     };
 
+    # Electron/Chromium apps take the Wayland path instead of Xwayland.
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
     modules.system.programs = {
       niri.enable = mkDefault true;
       greeter.enable = mkDefault true;

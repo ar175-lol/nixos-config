@@ -3,7 +3,7 @@
   config,
   ...
 }: let
-  cfg = config.modules.system.services.undervolt;
+  cfg = config.modules.device.cpu.intel.undervolt;
 in {
   config = lib.mkIf cfg.enable {
     boot.kernelModules = ["msr"];

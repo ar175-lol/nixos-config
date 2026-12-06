@@ -109,8 +109,7 @@ modules/
         home-manager.nix  home-manager integration and common arguments
         nix/              nix settings, Lix, and wrapper overlays
         os/               boot, loader, doas, debloat, fonts, locale, networking
-        services/         power-profiles-daemon, thermald, cpu-frequency, gpu-clocks,
-                          undervolt
+        services/         power-profiles-daemon, thermald
         programs/name.nix           program implementation
         programs/name/              implementation plus assets/shared files
         programs/name/_foo.nix      shared Nix code/data; skipped by import-tree
