@@ -23,7 +23,7 @@ _: {
       mom = {
         description = "mom";
         shell = "fish";
-        defaultSession = "plasma";
+        # defaultSession = "plasma";
         extraGroups = [
           "video"
           "audio"
@@ -56,7 +56,7 @@ _: {
 
         system = {
           programs = {
-            plasma.enable = true;
+            # plasma.enable = true;
             flatpak.enable = true;
             librewolf.enable = true;
             steam.enable = true;

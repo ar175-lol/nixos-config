@@ -9,7 +9,7 @@
   };
 
   home.packages = [
-    pkgs.nix-output-monitor
+    pkgs.rom
     pkgs.nvd
   ];
 }

@@ -47,11 +47,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797092672,
-        "narHash": "sha256-pGvWK0yzlCuqepwKFiqRtuA5GLUpXpd+a/fX7TWPRGY=",
+        "lastModified": 1797434686,
+        "narHash": "sha256-tvhrvMZpHPyXqNGuth37n7SaYPHnc4NiODpoJmVe1d4=",
         "owner": "socatlolmeow",
         "repo": "drift",
-        "rev": "77d6ce6f4ac954c3b4e4e385609c0d5efa0f0de3",
+        "rev": "a3cf0a6375c972bb2d671cc4d3c1c01e02aff1a7",
         "type": "github"
       },
       "original": {
