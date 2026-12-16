@@ -20,7 +20,7 @@ in {
         services = {
           power-profiles-daemon = {
             enable = mkDefault true;
-            profile = mkDefault "power-saver";
+            profile = mkDefault "balanced";
           };
         };
         zram.enable = mkDefault true;

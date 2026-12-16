@@ -8,8 +8,11 @@
   cfg = osConfig.modules.system.programs.drift;
 in {
   config = lib.mkIf cfg.enable {
-    home.packages = [inputs.drift.packages.${pkgs.stdenv.hostPlatform.system}.default];
-
+    home.packages = [
+      (inputs.drift.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+        dontCargoUseSystemLibs = true;
+      }))
+    ];
     xdg.configFile."drift/config.toml".text = ''
       # DO NOT EDIT
 
