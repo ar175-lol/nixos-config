@@ -9,7 +9,7 @@
 in {
   config = lib.mkIf cfg.enable {
     home.packages = [
-      (inputs.drift.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      (inputs.drift.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (_old: {
         dontCargoUseSystemLibs = true;
       }))
     ];
