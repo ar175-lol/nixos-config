@@ -61,7 +61,7 @@ _: {
             librewolf.enable = true;
             steam.enable = true;
             drift.enable = true;
-            pwsp.enable = true;
+            pwsp.enable = false;
           };
 
           loader.enable = true;

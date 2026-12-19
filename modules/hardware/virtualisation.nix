@@ -12,7 +12,7 @@ in {
       onBoot = "ignore";
       qemu = {
         package = pkgs.qemu_kvm;
-        runAsRoot = true;
+        # runAsRoot = true;
         swtpm.enable = true;
       };
       onShutdown = "suspend";

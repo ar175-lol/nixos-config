@@ -11,7 +11,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     drift = {
-      url = "github:socatlolmeow/drift";
+      url = "github:drift-hq/drift";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     firefox-addons = {
