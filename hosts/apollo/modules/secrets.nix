@@ -4,9 +4,10 @@
   pkgs,
   ...
 }: {
-  # This key is generated on apollo and deliberately lives outside the repo.
-  # See docs/secrets.md before changing it.
-  age.identityPaths = ["/var/lib/age/agenix_ed25519"];
+  # Post-quantum native age key (AGE-SECRET-KEY-PQ-1...), generated on apollo
+  # and deliberately outside the repo. The secrets are encrypted only to
+  # age1pq... recipients; see docs/secrets.md before changing this.
+  age.identityPaths = ["/var/lib/age/agenix_pq"];
 
   age.secrets = {
     ar175-password.file = ../../../secrets/ar175-password.age;
