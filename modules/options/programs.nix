@@ -4,6 +4,7 @@ in {
   options.modules.system.programs = {
     plasma.enable = mkEnableOption "the KDE Plasma";
     niri.enable = mkEnableOption "the niri compositor";
+    umbriel.enable = mkEnableOption "the umbriel compositor";
 
     greeter = {
       enable = mkEnableOption "the display manager";

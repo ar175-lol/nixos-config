@@ -1,6 +1,5 @@
 # Recipients for the encrypted secrets in this directory.
 # This file is only read by the agenix CLI; it is not imported by the flake.
-#
 # Post-quantum native age keys only (age1pq1..., ML-KEM-768 hybrid). SSH
 # recipients are legacy X25519 and not post-quantum; age >= 1.4 warns on them
 # and will eventually refuse them, so neither SSH key is a recipient any more.

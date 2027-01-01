@@ -46,11 +46,18 @@ in {
       extraPortals = [
         pkgs.xdg-desktop-portal-gnome
         pkgs.xdg-desktop-portal-termfilechooser
+        pkgs.xdg-desktop-portal-wlr
       ];
       config.niri = {
         default = lib.mkForce ["gnome"];
         "org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["termfilechooser"];
         "org.freedesktop.impl.portal.Inhibit" = lib.mkForce ["none"];
+        # xdg-desktop-portal-gnome's ScreenCast needs mutter; on niri it
+        # registers no usable backend (RemoteDesktop/ScreenCast fail with
+        # response 2). Route capture to portal-wlr explicitly: wlr.portal's
+        # UseIn does not list niri, but an explicit portals.conf entry wins.
+        "org.freedesktop.impl.portal.ScreenCast" = lib.mkForce ["wlr"];
+        "org.freedesktop.impl.portal.Screenshot" = lib.mkForce ["wlr"];
       };
     };
 

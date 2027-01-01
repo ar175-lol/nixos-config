@@ -2,9 +2,6 @@
   lib,
   pkgs,
 }: let
-  # These strings are Nix expressions evaluated by nixd at runtime, not at
-  # build time, so they resolve against whoever runs the editor. The checkout
-  # is expected at ~/nixos-config (same convention as nh and noctalia-sync).
   flake = ''(builtins.getFlake (builtins.getEnv "HOME" + "/nixos-config"))'';
   host = ''(builtins.replaceStrings ["\n"] [""] (builtins.readFile "/etc/hostname"))'';
   nixosConfig = "(builtins.getAttr ${host} ${flake}.nixosConfigurations)";
@@ -25,7 +22,7 @@ in {
   ];
 
   opts = {
-    termsync = false; # fix tmux cursor issue
+    termsync = false;
     expandtab = true;
     shiftwidth = 2;
     tabstop = 2;
@@ -36,7 +33,7 @@ in {
     mouse = "a";
     termguicolors = true;
     autoindent = true;
-    smartindent = true; # why i have this true? i dont remember lol
+    smartindent = true;
   };
 
   autocomplete = {
@@ -58,10 +55,6 @@ in {
         nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
 
         options = {
-          # nixd resolves option paths from the lexical attrpath. Host files
-          # assign under `hosts.<name>.features`, which is a deferredModule;
-          # nixd cannot expand it. Mirror the NixOS options there so custom
-          # `modules.*` options still complete in `hosts/<name>/host.nix`.
           nixos.expr = ''
             let
               flake = ${flake};
@@ -149,6 +142,7 @@ in {
         callback = function(data)
           if vim.fn.isdirectory(data.file) == 1 then
             vim.cmd.cd(data.file)
+            vim.cmd("bwipeout")
             vim.schedule(function()
               Snacks.picker.files()
             end)
@@ -307,6 +301,22 @@ in {
   };
 
   presence.cord-nvim.enable = true;
+  # lazy.plugins.cord-nvim.load = "vim.cmd.packadd('cord.nvim')";
+
+  # nvf's bundled cord-nvim has no fix for Rust 1.100 (std::string::ParseError
+  # became an alias for `!`, making its From impl unreachable under
+  # #![deny(warnings)]); nixpkgs' cord-nvim carries the upstream patch.
+  # Keep nvf's patches that disable cord's self-update.
+  pluginOverrides.cord-nvim = pkgs.vimPlugins.cord-nvim.overrideAttrs (old: {
+    pname = "cord-nvim";
+    postPatch =
+      old.postPatch
+      + ''
+        substituteInPlace lua/cord/api/config/init.lua \
+          --replace-fail "update = 'fetch'," "update = 'none'," \
+          --replace-fail "auto_update = true," "auto_update = false,"
+      '';
+  });
 
   ui.noice = {
     enable = true;

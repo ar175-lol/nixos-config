@@ -15,6 +15,7 @@ in {
       };
     };
     thermald.enable = mkEnableOption "thermald (Intel thermal daemon)";
+    rustdesk.enable = mkEnableOption "rustdesk (privileged client service, for Wayland screen capture + uinput)";
     ncalayer.enable = mkEnableOption "ncalayer (Kazakhstan government CA layer)";
   };
 }

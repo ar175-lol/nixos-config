@@ -8,6 +8,9 @@
 
   sessionCommands = {
     niri = lib.getExe' config.programs.niri.package "niri-session";
+    # Start script like niri-session; it hands off to systemd/dinit.
+    # Only evaluated when a user's defaultSession selects it.
+    umbriel = lib.getExe' pkgs.myUmbriel "start-umbriel";
     # Match the Exec line from Plasma's own wayland-session desktop file.
     plasma = lib.escapeShellArgs [
       (lib.getExe' pkgs.kdePackages.plasma-workspace "plasma-dbus-run-session-if-needed")
@@ -22,6 +25,11 @@
       XDG_CURRENT_DESKTOP = "niri";
       XDG_SESSION_DESKTOP = "niri";
       DESKTOP_SESSION = "niri";
+    };
+    umbriel = {
+      XDG_CURRENT_DESKTOP = "Umbriel";
+      XDG_SESSION_DESKTOP = "umbriel";
+      DESKTOP_SESSION = "umbriel";
     };
     plasma = {
       XDG_CURRENT_DESKTOP = "KDE";
@@ -55,6 +63,45 @@
         ;;
     esac
   '';
+
+  # Desktop files for tuigreet's F3 session menu. A picked session
+  # overrides --cmd; with no pick, the per-user --cmd wrapper above applies.
+  mkSessionDesktop = {
+    name,
+    desktopNames,
+    exec,
+  }:
+    pkgs.writeText "${desktopNames}.desktop" ''
+      [Desktop Entry]
+      Name=${name}
+      Exec=${exec}
+      Type=Application
+      DesktopNames=${desktopNames}
+    '';
+
+  sessionsDir = pkgs.linkFarm "greeter-sessions" (
+    lib.optionalAttrs config.modules.system.programs.niri.enable {
+      "niri.desktop" = mkSessionDesktop {
+        name = "Niri";
+        desktopNames = "niri";
+        exec = sessionCommands.niri;
+      };
+    }
+    // lib.optionalAttrs config.modules.system.programs.umbriel.enable {
+      "umbriel.desktop" = mkSessionDesktop {
+        name = "Umbriel";
+        desktopNames = "Umbriel";
+        exec = sessionCommands.umbriel;
+      };
+    }
+    // lib.optionalAttrs config.modules.system.programs.plasma.enable {
+      "plasma.desktop" = mkSessionDesktop {
+        name = "Plasma";
+        desktopNames = "KDE";
+        exec = sessionCommands.plasma;
+      };
+    }
+  );
 
   # tuigreet can only use the console's 16 ANSI colors, so the palette below
   # (Catppuccin Mocha, with mauve at the magenta slots) is what actually colors
@@ -97,6 +144,10 @@
     "${config.systemd.package}/bin/loginctl poweroff"
     "--power-reboot"
     "${config.systemd.package}/bin/loginctl reboot"
+    "--sessions"
+    (toString sessionsDir)
+    "--kb-sessions"
+    "3"
     "--cmd"
     (toString sessionWrapper)
   ];

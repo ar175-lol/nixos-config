@@ -57,16 +57,18 @@ _: {
         system = {
           programs = {
             # plasma.enable = true;
+            umbriel.enable = true;
             flatpak.enable = true;
             librewolf.enable = true;
             steam.enable = true;
             drift.enable = true;
-            pwsp.enable = false;
+            pwsp.enable = true;
             nixcord.enable = true;
             obs-studio.enable = true;
             telegram.enable = true;
           };
 
+          services.rustdesk.enable = true;
           services.ncalayer.enable = true;
 
           loader.enable = true;

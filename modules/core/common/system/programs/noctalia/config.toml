@@ -71,7 +71,7 @@ warning_threshold = 15
 connect_when_enabled = true
 
 [brightness]
-minimum_brightness = 0.0099999997764825821
+minimum_brightness = 0.009999999776482582
 
 [[control_center.shortcuts]]
 type = "wifi"
@@ -117,18 +117,52 @@ blurred_desktop = true
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000001" ]
+widget_order = [
+    "lockscreen-login-box@winit",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-login-box@WL-1"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 8
     major_interval = 4
     visible = true
 
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 928.0001220703125
+    cy = 874.0
+    output = "WL-1"
+    placement_height = 1056.0
+    placement_width = 1856.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 960.0
-    cy = 550.0
+    cx = 959.9999389648438
+    cy = 550.0000610351562
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -156,7 +190,7 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
     box_height = 196.0
     box_width = 810.0
-    cx = 928.99468994140625
+    cx = 928.9946899414062
     cy = 876.7164306640625
     output = "winit"
     placement_height = 1056.0
@@ -185,8 +219,8 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 96.0
     box_width = 784.0
-    cx = 960.0
-    cy = 308.0
+    cx = 959.9999389648438
+    cy = 308.0000305175781
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -196,7 +230,8 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@eDP-1", "lo
 [nightlight]
 enabled = true
 force = true
-temperature_day = 4400
+temperature_day = 4200
+temperature_night = 4100
 
 [notification]
 history_retention_hours = 2
@@ -234,6 +269,7 @@ polkit_agent = true
 
     [shell.launcher]
     categories = false
+    fetch_exchange_rates = false
     layout = "simple"
     pinned = []
     width = 600
@@ -262,13 +298,13 @@ polkit_agent = true
     border_color = "on_primary"
     floating_offset = 7
     open_near_click_control_center = true
-    session_placement = "floating"
     session_position = "center"
 
     [shell.screenshot]
     save_to_file = false
 
     [shell.session]
+    grid_columns = 1
     show_shortcuts = false
 
 [theme]
@@ -309,22 +345,22 @@ capsule = true
 font_family = "JetBrainsMono NF"
 font_weight = 700
 format = "{:%H %M}"
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 vertical_format = "{:%H %M}"
 
 [widget.clock_icon]
 glyph = "clock-filled"
 interactive = false
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 type = "custom_button"
 
 [widget.control-center]
 capsule = true
 glyph = "user"
-scale = 0.80000000000000004
+scale = 0.8
 
 [widget.cpu]
-scale = 0.80000000000000004
+scale = 0.8
 show_value = false
 visualization = "gauge"
 
@@ -333,12 +369,12 @@ capsule = true
 font_family = "JetBrainsMono NF"
 font_weight = 700
 format = "{:%d %m}"
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 
 [widget.date_icon]
 glyph = "calendar-month"
 interactive = false
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 type = "custom_button"
 
 [widget.keyboard_layout]
@@ -347,7 +383,7 @@ capsule_radius = "auto"
 font_family = "JetBrainsMono NF"
 font_scale = 1.1500000000000001
 font_weight = 700
-scale = 0.80000000000000004
+scale = 0.8
 
 [widget.launcher_nixos]
 custom_image = "@ASSETS@/NixOS.png"
@@ -358,24 +394,24 @@ type = "custom_button"
     left = "panel-open launcher"
 
 [widget.network]
-scale = 0.90000000000000013
+scale = 0.9000000000000001
 show_label = false
 
 [widget.privacy]
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 
 [widget.ram]
-scale = 0.80000000000000004
+scale = 0.8
 show_value = false
 
 [widget.session]
-scale = 0.90000000000000013
+scale = 0.9000000000000001
 
 [widget.sysmon]
 show_value = false
 
 [widget.temp]
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 show_value = false
 
 [widget.volume]
@@ -385,14 +421,15 @@ show_label = false
 
 [widget.weather]
 capsule = true
-scale = 0.90000000000000013
+scale = 0.9000000000000001
 
 [widget.workspaces]
-active_pill_size = 2.3999999999999999
+active_pill_size = 2.4
 capsule = true
 capsule_radius = "auto"
 font_weight = 700
+hide_when_empty = false
 labels_only_when_occupied = false
 occupied_color = "tertiary"
-scale = 0.80000000000000004
+scale = 0.8
 show_labels = false

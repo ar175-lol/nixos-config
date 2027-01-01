@@ -66,6 +66,9 @@ in {
         # DRM
         "media.eme.enabled" = true;
         "media.gmp-widevinecdm.enabled" = true;
+        "media.gmp-provider.enabled" = true;
+        "media.gmp-manager.updateEnabled" = true;
+        "media.gmp-manager.url" = "https://aus5.mozilla.org/update/3/GMP/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml";
       };
 
       policies = {
