@@ -12,12 +12,13 @@ their own options; they read `config.modules.*`.
   `gpu.nvidia.enable`, `gpu.nvidia.maxClockMHz`, `gpu.nvidia.prime.*`.
 - `modules.system`: `loader.enable`, `doas.enable`, `fonts.enable`, `zram.enable`.
 - `modules.system.services`: `power-profiles-daemon` (with `enable` and
-  `profile`), `thermald.enable`.
+  `profile`), `thermald.enable`, `rustdesk.enable`, `ncalayer.enable`.
 - `modules.profiles`: `graphical.enable`, `workstation.enable`, `laptop.enable`, `gaming.enable`.
 - `modules.system.programs`: `plasma`, `niri`, `greeter`, `noctalia`, `tmux`,
   `neovim`, `opencode`, `librewolf`, `localsend`, `kdenlive`,
   `libreoffice`, `flatpak`, `virtualisation`, `adb`, `printing`, `steam`,
-  `prismlauncher`, `bottles`, `qbittorrent` — all with `.enable`.
+  `prismlauncher`, `bottles`, `qbittorrent`, `drift`, `pwsp`, `nixcord`,
+  `obs-studio`, `telegram` — all with `.enable`.
   `greeter.defaultSessions` maps usernames to session names; it is filled from
   `hosts.<name>.users.<user>.defaultSession`.
 

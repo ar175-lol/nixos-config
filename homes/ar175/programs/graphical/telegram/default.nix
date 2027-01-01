@@ -1,4 +1,10 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}: let
+  cfg = osConfig.modules.system.programs.telegram;
   telegram = pkgs.telegram-desktop;
 
   telegramPortal = pkgs.symlinkJoin {
@@ -17,6 +23,8 @@
     '';
   };
 in {
-  home.packages = [telegramPortal];
-  xdg.mimeApps.defaultApplicationPackages = [telegramPortal];
+  config = lib.mkIf cfg.enable {
+    home.packages = [telegramPortal];
+    xdg.mimeApps.defaultApplicationPackages = [telegramPortal];
+  };
 }

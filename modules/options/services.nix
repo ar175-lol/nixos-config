@@ -15,5 +15,6 @@ in {
       };
     };
     thermald.enable = mkEnableOption "thermald (Intel thermal daemon)";
+    ncalayer.enable = mkEnableOption "ncalayer (Kazakhstan government CA layer)";
   };
 }

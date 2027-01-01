@@ -29,6 +29,9 @@ in {
 
     drift.enable = mkEnableOption "drift (terminal music player)";
     pwsp.enable = mkEnableOption "PipeWire Soundpad";
+    nixcord.enable = mkEnableOption "nixcord (Discord/Equibop)";
+    obs-studio.enable = mkEnableOption "OBS Studio";
+    telegram.enable = mkEnableOption "Telegram Desktop";
 
     localsend.enable = mkEnableOption "LocalSend";
 

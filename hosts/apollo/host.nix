@@ -62,7 +62,12 @@ _: {
             steam.enable = true;
             drift.enable = true;
             pwsp.enable = false;
+            nixcord.enable = true;
+            obs-studio.enable = true;
+            telegram.enable = true;
           };
+
+          services.ncalayer.enable = true;
 
           loader.enable = true;
           fonts.enable = true;
